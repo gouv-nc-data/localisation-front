@@ -10,7 +10,7 @@ const About: React.FC = () => {
                     <Col xs={12} lg={10} className="d-flex justify-content-between align-items-center gap-4">
                     <article className="d-flex flex-column gap-4">
                         <div className="mb-4">
-                            <h1 className="display-4">A propos</h1>
+                            <h1 className="display-4">À propos</h1>
                         </div>
 
                         <div className="mb-4">

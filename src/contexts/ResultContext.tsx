@@ -7,12 +7,14 @@ import type { Feature, esriJSON } from '../types/api';
 interface ResultContextProps {
   selection: esriJSON
   setSelection: (suggestion: esriJSON) => void;
+  hasSearched: boolean;
   goTo: boolean;
   toggleGoTo: () => void;
   isSidebarOpen: boolean;
   toggleSidebar: () => void;
   selectedFeature: Feature | null;
   setSelectedFeature: (selected: Feature | null) => void;
+  activeFeature: Feature | null;
   handleFeature: (feature: Feature) => void;
 
 }
@@ -25,14 +27,20 @@ const ResultContext = createContext<ResultContextProps | null>(null);
 
 export const ResultProvider: React.FC<ResultProviderProps> = ({ children }) => {
     
-    const [selection, setSelection] = useState<esriJSON>({
+    const [selection, setSelectionState] = useState<esriJSON>({
       spatialReference: { wkid: 4326 },
       features: [],
     });
+    const [hasSearched, setHasSearched] = useState<boolean>(false);
     const [selectedFeature, setSelectedFeature] = useState<Feature | null>(null);
     const [goTo, setGoTo] = useState<boolean>(false);
 
-    const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
+    const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
+
+    const setSelection = (newSelection: esriJSON) => {
+      setSelectionState(newSelection);
+      setHasSearched(true);
+    };
     
     const toggleSidebar = () => {
       setIsSidebarOpen(!isSidebarOpen);
@@ -47,17 +55,24 @@ export const ResultProvider: React.FC<ResultProviderProps> = ({ children }) => {
       setGoTo(!goTo);
     }
 
+    // Résultat détaillé dans le panneau et étiqueté sur la carte :
+    // la sélection explicite, à défaut le premier résultat de la recherche
+    const activeFeature = (selectedFeature && selection.features.includes(selectedFeature)
+      ? selectedFeature
+      : selection.features[0]) ?? null;
 
     
     const contextValues = {
       selection,
       setSelection,
+      hasSearched,
       goTo,
       toggleGoTo,
       isSidebarOpen,
       toggleSidebar,
       selectedFeature,
       setSelectedFeature,
+      activeFeature,
       handleFeature
     };
 

@@ -6,14 +6,15 @@ import Cookies from "./Cookies"
 import Mentions from "./Mentions"
 import Contact from "./Contact"
 
-export const EXPAND_NAV = "xl"
+export const EXPAND_NAV = "md"
 
 export const HOME_ROOT = [
     { path: '/', header: "Accueil", element: <Home /> }
 ]
 export const ROUTES = [
-    { path: '/about', header: "A propos", element: <About /> },
+    { path: '/about', header: "À propos", element: <About /> },
     { path: '/developper', header: "Espace développeurs", element: <Developpeur /> },
+    { path: '/contact', header: "Contact", element: <Contact /> },
 ]
 
 export const SECONDARY_ROUTES = [

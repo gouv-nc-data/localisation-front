@@ -33,12 +33,12 @@ const Developpeur: React.FC = () => {
                             <ListGroup variant="flush" as="ul" className="ms-3">
                                 <ListGroup.Item as="li" className="border-0 p-0 pb-2">
                                     <p className="lead">
-                                        <strong>Guide du développeur :</strong> tout ce qu'il faut savoir sur les paramètres d'appel, les formats de réponse et les exemples de requêtes.
+                                        <strong><a href="https://guide.data.gouv.nc/guide-du-developpeur/API-localisation/">Guide du développeur</a> :</strong> tout ce qu'il faut savoir sur les paramètres d'appel, les formats de réponse et les exemples de requêtes.
                                     </p>
                                 </ListGroup.Item>
                                 <ListGroup.Item as="li" className="border-0 p-0 pb-2">
                                     <p className="lead">
-                                        <strong>Comprendre le référentiel de localisation :</strong> une documentation métier pour comprendre les subtilités autour des notions d’adresse, de parcelle cadastrale, et de points d’intérêts.
+                                        <strong><a href="https://guide.data.gouv.nc/open-data-public/donnees-a-forte-valeur/referentiel-de-localisation/">Comprendre le référentiel de localisation</a> :</strong> une documentation métier pour comprendre les subtilités autour des notions d’adresse, de parcelle cadastrale, et de points d’intérêts.
                                     </p>
                                 </ListGroup.Item>
                             </ListGroup>

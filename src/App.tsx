@@ -3,19 +3,15 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import { Route, Routes } from 'react-router-dom';
 
 
-import {HOME_ROOT, ROUTES, SECONDARY_ROUTES } from './routes/routes';
-import { useWindowContext } from './contexts/WindowContext';
-import Footer from './components/Footer';
-
+import {HOME_ROOT, ROUTES } from './routes/routes';
 import Navigation from './components/Navigation';
 
 
 
 function App() {
 
-  const ALL_ROUTES = HOME_ROOT.concat(ROUTES).concat(SECONDARY_ROUTES);
+  const ALL_ROUTES = HOME_ROOT.concat(ROUTES);
 
-  const {widthBreak, width} = useWindowContext();
 
   return (
    <div className="app">
@@ -27,7 +23,6 @@ function App() {
           ))}
         </Routes>
       </div>
-      {width > widthBreak &&  <Footer/>}
     </div>
   )
 }

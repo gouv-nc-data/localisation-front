@@ -1,8 +1,19 @@
 import Panneau from "../components/Panneau";
 import Carte from "../components/Carte";
-import Autocomplete from "../components/Autocomplete";
-import { ResultProvider } from "../contexts/ResultContext";
+import { ResultProvider, useResultContext } from "../contexts/ResultContext";
 
+
+const Workspace: React.FC = () => {
+
+    const { isSidebarOpen, hasSearched } = useResultContext();
+
+    return(
+        <div className={`workspace ${isSidebarOpen ? "" : "panel-collapsed"} ${hasSearched ? "" : "is-empty"}`}>
+            <Panneau></Panneau>
+            <Carte></Carte>
+        </div>
+    )
+};
 
 
 const Home: React.FC = () => {
@@ -10,9 +21,7 @@ const Home: React.FC = () => {
 
     return(
         <ResultProvider>
-            <Autocomplete></Autocomplete>
-            <Panneau></Panneau>
-            <Carte></Carte>
+            <Workspace></Workspace>
         </ResultProvider>
     )
 };

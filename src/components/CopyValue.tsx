@@ -1,54 +1,30 @@
-
-import { useRef, useState } from 'react';
-import Button from 'react-bootstrap/Button';
-import { Tooltip } from 'react-bootstrap';
-import Overlay from 'react-bootstrap/Overlay';
-import { RiFileCopyLine } from "react-icons/ri";
+import { LuCopy } from "react-icons/lu";
+import { useToast } from '../contexts/ToastContext';
 
 
 interface CopyValueProps{
-    value: any;
+    value: string | number;
+    label?: string;
 }
 
-const CopyValue: React.FC<CopyValueProps> = (props) => {
+const CopyValue: React.FC<CopyValueProps> = ({ value, label = "Copier" }) => {
 
-    const [copyIsDone, setCopyIsDone] = useState<boolean>(false);
-    const target = useRef(null);
-    
-    const handleCopiedValue = async (valueToCopy: string) => {
-
-        try {
-            await navigator.clipboard.writeText(valueToCopy);
-            setCopyIsDone(true);
-            setTimeout(() => setCopyIsDone(false), 1000);
-        } catch (err) {
-            console.error("Erreur lors de la copie : ", err);
-        }
-    };
+    const { copyText } = useToast();
 
     const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.stopPropagation();
-        handleCopiedValue(props.value as string);
+        copyText(String(value), "Information copiée !");
     };
 
-    
-
     return(
-        <>
-            <Button ref={target}
-                        variant="light"
-                        size="sm"
-                        onClick={handleClick}
-            >
-                <RiFileCopyLine />
-            </Button>
-            <Overlay target={target.current} show={copyIsDone} placement="right">
-                <Tooltip id="tt">
-                    Copié
-                </Tooltip>
-            </Overlay>
-        </>
-        
+        <button type="button"
+                className="button-copy"
+                aria-label={label}
+                title={label}
+                onClick={handleClick}
+        >
+            <LuCopy size={16} aria-hidden="true" />
+        </button>
     )
 };
 
